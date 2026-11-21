@@ -26,6 +26,17 @@ import sys
 import time
 import argparse
 import json
+from pathlib import Path
+
+# Prefer the project .venv (CMUX often runs bare `python3`, which lacks deps)
+_VENV_PY = Path(__file__).resolve().parent / ".venv" / "bin" / "python"
+if _VENV_PY.exists():
+    try:
+        if Path(sys.executable).resolve() != _VENV_PY.resolve():
+            os.execv(str(_VENV_PY), [str(_VENV_PY), *sys.argv])
+    except OSError:
+        pass
+
 from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, TranscriptsDisabled, IpBlocked
 from youtube_transcript_api.proxies import WebshareProxyConfig
 import yt_dlp
