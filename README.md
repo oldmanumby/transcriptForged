@@ -173,6 +173,20 @@ Process another? (y/n):
 - **Credentials required to proceed:** Both a Webshare username and password must be entered on first run (or already present in `transcriptForged.conf`).
 - **Invalid delay choice:** Non-numeric input falls back to a 30-second delay.
 
+## Sibling Tools
+
+**[transcriptForged](https://github.com/oldmanumby/transcriptForged)** grabs YouTube's existing captions. It does not download audio and does not use a model.
+
+- **Fast:** A long playlist finishes in seconds.
+- **Light:** No audio download, no model, and a small install.
+- **Any machine:** Runs on any computer with Python.
+
+**[captureForged](https://github.com/oldmanumby/captureForged)** downloads the audio and transcribes it locally with Whisper through `mlx-audio`.
+
+- **More accurate:** Transcripts come out with cleaner punctuation.
+- **No captions needed:** Works on videos that have no captions.
+- **Fully local:** Transcription runs on your own Apple Silicon Mac.
+
 ## License
 
 This project is licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
