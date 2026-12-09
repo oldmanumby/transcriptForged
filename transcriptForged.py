@@ -16,7 +16,7 @@ author = "B.A. Umberger (Old Man Umby)"
 copyright = "Copyright 2026, B.A. Umberger"
 credits = ["B.A. Umberger"]
 license = "GPL-3.0"
-version = "1.0.1"
+version = "1.0.2"
 maintainer = "B.A. Umberger"
 status = "Production"
 
@@ -32,7 +32,7 @@ from pathlib import Path
 _VENV_PY = Path(__file__).resolve().parent / ".venv" / "bin" / "python"
 if _VENV_PY.exists():
     try:
-        if Path(sys.executable).resolve() != _VENV_PY.resolve():
+        if Path(sys.prefix).resolve() != _VENV_PY.parent.parent.resolve():
             os.execv(str(_VENV_PY), [str(_VENV_PY), *sys.argv])
     except OSError:
         pass

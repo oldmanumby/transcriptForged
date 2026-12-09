@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file. The format 
 
 ## [Unreleased]
 
+## [v1.0.2] - 2026-12-09
+
+### Fixed
+
+- The `.venv` handoff now compares `sys.prefix` with the `.venv` folder, so the script no longer skips the relaunch when the `.venv` Python is a symlink to the same interpreter that ran it.
+
 ## [v1.0.1] - 2026-06-07
 
 ### Updated
